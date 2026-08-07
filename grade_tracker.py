@@ -10,7 +10,7 @@ except ValueError:
     
 # Validate score range (0-100)
 for score in (sub1, sub2, sub3):
-    if not (0 <= score <= 100):
+    if not (0 <= score <= 100):   
         print("Scores must be between 0 and 100.")
         exit()
 Average = (sub1 + sub2 + sub3) / 3
