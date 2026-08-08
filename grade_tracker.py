@@ -1,8 +1,11 @@
 name = input("What's your name: ")
-# Error handling for non-numeric input
+# Error handling for n-numeric input
 sub=[]
 try:
     num=int(input("How many subjects:"))
+    if num<=0:
+        print("Please enter a positive number of  subjects")
+        exit()
     for i in range(num):
         score = float(input(f"Enter subject{i+1}: "))
         if not (0<= score <=100):
