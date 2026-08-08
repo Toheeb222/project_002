@@ -1,31 +1,32 @@
 name = input("What's your name: ")
 # Error handling for non-numeric input
+sub=[]
 try:
-    sub1 = int(input("Enter your first Subject score: "))
-    sub2 = int(input("Enter your second Subject score: "))
-    sub3 = int(input("Enter your third Subject score: "))
+    num=int(input("How many subjects:"))
+    for i in range(num):
+        score = float(input(f"Enter subject{i+1}: "))
+        if not (0<= score <=100):
+                print ("Score must be between 0 and 100")
+                exit()
+    sub.append(score)
 except ValueError:
     print("Please enter numbers only.")
     exit()
-    
-# Validate score range (0-100)
-for score in (sub1, sub2, sub3):
-    if not (0 <= score <= 100):   
-        print("Scores must be between 0 and 100.")
-        exit()
-Average = (sub1 + sub2 + sub3) / 3
+
+Average = sum(sub) / len(sub)
+
 match Average:
-    case x if 70 <= x <= 100:
+    case x if x>=70:
         grade = "A"
-    case x if 60 <= x <= 69:
+    case x if x>=60:
         grade = "B"
-    case x if 50 <= x <= 59:
+    case x if x>=50:
         grade = "C"
-    case x if 45 <= x <= 49:
+    case x if x>=45:
         grade = "D"
-    case x if 40 <= x <= 44:
+    case x if x>=40:
         grade = "E"
-    case x if x < 40:
+    case x if x >=0:
         grade = "F"
     case _:
         grade = "Invalid" 

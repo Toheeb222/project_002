@@ -1,14 +1,14 @@
 name=input("What's your name:")
 # Error Handling when the user enter value other thsn number
-try:
-        sub1=int(input("Enter your first Subject score:"))
-        sub2=int(input("Enter your second Subject score:"))
-        sub3=int(input("Enter your third Subject score:"))
-except ValueError:
-        print("Please enter number only")
-        exit()
+# try:
+#         sub1=int(input("Enter your first Subject score:"))
+#         sub2=int(input("Enter your second Subject score:"))
+#         sub3=int(input("Enter your third Subject score:"))
+# except ValueError:
+#         print("Please enter number only")
+#         exit()
 
-Average= (sub1+sub2+sub3)/3
+# Average= (sub1+sub2+sub3)/3
 
 
 # ...............................
@@ -17,16 +17,16 @@ Average= (sub1+sub2+sub3)/3
 # Average=sum(nums)/len(nums)
 # ................................
 # Alternative if the number of subject is not specified
-# scores=[]
-# num=int(input("How many scores:"))
+sub=[]
+num=int(input("How many subjects:"))
 
-# for i in range(num):
-#     score = float(input(f"Enter score {i+1}: "))
-#     scores.append(score)
+for i in range(num):
+    score = float(input(f"Enter subject{i+1}: "))
+    sub.append(score)
 
-# average = sum(scores) / len(scores)
-# print(f"Average: {average}")
+Average = sum(sub) / len(sub)
 
+# ..........................................
 match Average:
     case x if 70 <= Average <=100:
         print(f"Student : {name}")
